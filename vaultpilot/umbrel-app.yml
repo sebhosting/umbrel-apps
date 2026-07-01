@@ -1,0 +1,25 @@
+manifestVersion: 1
+id: vaultpilot
+name: VaultPilot
+tagline: Verify backups before trusting them
+category: files
+version: "1.0.2"
+port: 38985
+description: >-
+  VaultPilot is self-hosted backup and restore-verification software. It creates
+  encrypted local archives, records backup history, and verifies that a backup
+  can be decrypted and extracted before it is trusted.
+developer: SEBHosting
+website: https://vaultpilot.sebhosting.com
+repo: https://vaultpilot.sebhosting.com/documents
+support: https://vaultpilot.sebhosting.com/contact
+submitter: SEBHosting
+submission: https://vaultpilot.sebhosting.com/contact
+releaseNotes: >-
+  Initial Umbrel package source for VaultPilot 1.0.2. The package uses Umbrel's
+  deterministic app password as the local API key and generates a local age
+  encryption identity on first start.
+dependencies: []
+deterministicPassword: true
+gallery:
+  - dashboard-umbrel-gallery.png

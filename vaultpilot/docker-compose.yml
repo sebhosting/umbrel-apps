@@ -1,0 +1,47 @@
+version: "3.7"
+
+services:
+  app_proxy:
+    environment:
+      APP_HOST: vaultpilot_server_1
+      APP_PORT: 8585
+      PROXY_AUTH_ADD: "false"
+
+  server:
+    image: ghcr.io/sebhosting/vaultpilot-backend@sha256:9b2a6fd0bfba321f76516f2c744b41adad1c548ee6de64b58428bbcf0da6c8a3
+    restart: on-failure
+    stop_grace_period: 1m
+    user: "1000:1000"
+    command:
+      - sh
+      - -c
+      - |
+        set -eu
+        mkdir -p /data/backups /data/sources/default /data/age
+        if [ ! -f /data/age/vaultpilot.agekey ]; then
+          umask 077
+          age-keygen -o /data/age/vaultpilot.agekey
+        fi
+        exec node dist/index.js
+    environment:
+      NODE_ENV: production
+      PORT: "8585"
+      VAULTPILOT_API_KEY: "${APP_PASSWORD}"
+      VAULTPILOT_BACKUP_DIR: /data/backups
+      VAULTPILOT_AGE_IDENTITY_FILE: /data/age/vaultpilot.agekey
+      VAULTPILOT_ENABLE_SCHEDULES: "false"
+      VAULTPILOT_OWNER_UI_ENABLED: "false"
+      VAULTPILOT_LICENSE_SERVER_URL: https://vaultpilot.sebhosting.com/api/vaultpilot
+      VAULTPILOT_MAX_TOTAL_BYTES: "107374182400"
+      VAULTPILOT_MANUAL_RETENTION_DAYS: "30"
+      VAULTPILOT_RESTORE_TEST_RETENTION_DAYS: "7"
+      VAULTPILOT_RETENTION_KEEP_DAILY: "7"
+      VAULTPILOT_RETENTION_KEEP_WEEKLY: "4"
+      VAULTPILOT_RETENTION_KEEP_MONTHLY: "3"
+      VAULTPILOT_STORAGE_MAX_PERCENT: "80"
+      VAULTPILOT_STORAGE_PRUNE_TARGET_PERCENT: "70"
+      VAULTPILOT_BACKUP_SETS_JSON: '[{"name":"default","description":"Default Umbrel app data source","sources":[{"sourcePath":"/data/sources/default","archivePath":"default"}]}]'
+    volumes:
+      - ${APP_DATA_DIR}/data/backups:/data/backups
+      - ${APP_DATA_DIR}/data/sources:/data/sources
+      - ${APP_DATA_DIR}/data/age:/data/age
