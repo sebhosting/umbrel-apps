@@ -23,3 +23,4 @@ dependencies: []
 deterministicPassword: true
 gallery:
   - dashboard-umbrel-gallery.png
+path: ""

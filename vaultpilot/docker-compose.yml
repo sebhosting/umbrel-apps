@@ -8,7 +8,7 @@ services:
       PROXY_AUTH_ADD: "false"
 
   server:
-    image: ghcr.io/sebhosting/vaultpilot-backend@sha256:9b2a6fd0bfba321f76516f2c744b41adad1c548ee6de64b58428bbcf0da6c8a3
+    image: ghcr.io/sebhosting/vaultpilot-backend:1.0.2-umbrel.1@sha256:726c79a8b7d21f5ee0525cb84529d65ef85ecf517fc36b81ed5d766e9341899d
     restart: on-failure
     stop_grace_period: 1m
     user: "1000:1000"
